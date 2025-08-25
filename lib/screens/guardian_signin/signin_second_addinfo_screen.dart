@@ -60,52 +60,44 @@ class _SigninSecondAddinfoScreenState extends State<SigninSecondAddinfoScreen> {
         relationship: _relationship, // 선택값 추가
       );
 
-      // ------------------------------
-      // FastAPI 서버로 DB 전송
-      // ------------------------------
-      try {
-        final uri = Uri.parse('http://서버주소:포트/guardian_signup'); // 서버 주소 & 포트 수정
-        final response = await http.post(
-          uri,
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({
-            'name': extraGuardianData.name,
-            'id': extraGuardianData.id,
-            'password': extraGuardianData.password,
-            'birth': extraGuardianData.birth,
-            'phone': extraGuardianData.phone,
-            'email': extraGuardianData.email,
-            'relationship': extraGuardianData.relationship, // 서버 전송
-          }),
-        );
-
-        if (response.statusCode == 200) {
-          if (!mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('입력 완료!')),
-          );
-
-          await Future.delayed(const Duration(seconds: 1));
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => SigninGuardianAddinfoScreen(
-                data: extraGuardianData,
-              ),
-            ),
-          );
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('입력 실패: ${response.statusCode}')),
-          );
-        }
-      } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('입력 실패: $e')),
-        );
-      }
+      // ✅ 서버 요청 없이 바로 다음 페이지로 이동
+      if (!mounted) return;
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => SigninGuardianAddinfoScreen(
+            data: extraGuardianData,
+          ),
+        ),
+      );
     }
   }
+
+//   if (response.statusCode == 200) {
+      //     if (!mounted) return;
+      //     ScaffoldMessenger.of(context).showSnackBar(
+      //       const SnackBar(content: Text('입력 완료!')),
+      //     );
+      //
+      //     await Future.delayed(const Duration(seconds: 1));
+      //     Navigator.push(
+      //       context,
+      //       MaterialPageRoute(
+      //         builder: (context) => SigninGuardianAddinfoScreen(
+      //           data: extraGuardianData,
+      //         ),
+      //       ),
+      //     );
+      //   } else {
+      //     ScaffoldMessenger.of(context).showSnackBar(
+      //       SnackBar(content: Text('입력 실패: ${response.statusCode}')),
+      //     );
+      //   }
+      // } catch (e) {
+      //   ScaffoldMessenger.of(context).showSnackBar(
+      //     SnackBar(content: Text('입력 실패: $e')),
+      //   );
+      // }
 
 
   @override

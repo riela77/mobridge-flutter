@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import 'camera/face_login_screen.dart';
 import 'screens/chat/websocket_provider.dart';
 import 'package:sodam/models/login_data.dart';
+import 'package:sodam/screens/guardian_signin/signin_second_addinfo_screen.dart';
+import 'package:sodam/models/guardian_data.dart';
 
 
 Future initialization(BuildContext? context) async {
@@ -32,9 +34,18 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final GuardianData dummyData = GuardianData(
+      name: "홍길동",
+      id: "hong123",
+      password: "1234",
+      birth: "",        // 아직 입력 안 했으니 빈 값
+      phone: "",
+      email: "",
+      relationship: "",
+    );
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const FaceLoginScreen(),
+      home: SigninSecondAddinfoScreen(data: dummyData),
     );
   }
 }
